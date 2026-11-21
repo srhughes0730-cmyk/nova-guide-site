@@ -42,6 +42,17 @@
   details p{color:#d7ddf3;margin:10px 0 2px;padding-left:26px}
   a{color:var(--teal)}
   .schools-note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.95rem}
+  .idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:14px}
+  .idea label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+  .idea label:first-of-type{margin-top:0}
+  .idea select,.idea input,.idea textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg2);
+    border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .idea textarea{min-height:110px;resize:vertical}
+  .idea .note{color:var(--muted);font-size:.85rem;margin-top:6px}
+  .idea .check{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:400}
+  .idea .check input{width:auto}
+  .idea .btn{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:12px;font-weight:600;border:none;cursor:pointer;
+    text-decoration:none;background:linear-gradient(120deg,var(--teal),var(--accent));color:#06121a}
   footer{border-top:1px solid var(--line);padding:26px 0;margin-top:30px;color:var(--muted);font-size:.9rem}
   footer a{color:var(--muted);margin-right:16px;text-decoration:none}
   footer a:hover{color:var(--ink)}
@@ -64,11 +75,36 @@
   <main>
     <div class="contact">
       <p>Email us and we'll get back to you as soon as we can — typically within a couple of business days.</p>
-      <a class="btn" href="mailto:support@nova-guide.com">Email support</a>
+      <a class="btn" href="mailto:support@nova-guide.com?subject=%5BNova%20Guide%20support%5D">Email support</a>
       <p style="margin-top:14px;font-size:.9rem">support@nova-guide.com</p>
     </div>
 
     <p class="schools-note">School IT administrator? See <a href="schools/">Nova Guide for Schools</a> for exactly what the app accesses and how to approve it in Google Workspace.</p>
+
+    <h2>Share an idea</h2>
+    <p class="lead" style="font-size:1rem">Have an idea, a feature request, or found something that isn't working? Tell us below — it opens your own email app with the message ready to send. Nothing is sent in the background.</p>
+    <form class="idea" id="ideaForm" onsubmit="return openIdeaEmail(event)">
+      <label for="ideaType">What's this about?</label>
+      <select id="ideaType">
+        <option value="idea">Idea or feature request</option>
+        <option value="bug">Something isn't working</option>
+        <option value="feedback">General feedback</option>
+      </select>
+
+      <label for="ideaTitle">A short title</label>
+      <input type="text" id="ideaTitle" maxlength="80" placeholder="Let me color-code classes" required>
+
+      <label for="ideaDetails">Tell us more</label>
+      <textarea id="ideaDetails" maxlength="2000" placeholder="What would make Nova Guide better for you?"></textarea>
+      <p class="note">Please don't include passwords or private details about yourself or others.</p>
+
+      <label class="check" for="ideaReply">
+        <input type="checkbox" id="ideaReply">
+        It's OK to email me back about this
+      </label>
+
+      <button type="submit" class="btn">Open in email</button>
+    </form>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -130,5 +166,29 @@
   </footer>
 
 </div>
+<script>
+  // Builds the same structured feedback email the app sends (ADR 0065 D2), with
+  // Source: web, and opens the visitor's own email app. No server, no analytics.
+  function openIdeaEmail(event){
+    event.preventDefault();
+    var type = document.getElementById('ideaType').value;            // idea | bug | feedback
+    var title = document.getElementById('ideaTitle').value.trim().slice(0,80);
+    var details = document.getElementById('ideaDetails').value.trim().slice(0,2000);
+    var replyOK = document.getElementById('ideaReply').checked ? 'yes' : 'no';
+    if(!title){ return false; }
+    var words = { idea:'Idea', bug:'Bug', feedback:'Feedback' };
+    var subject = '[Nova Guide feedback] ' + words[type] + ': ' + title;
+    var body = details + '\n\n— — —\n'
+      + 'Type: ' + type + '\n'
+      + 'Title: ' + title + '\n'
+      + 'Source: web\n'
+      + 'Reply OK: ' + replyOK + '\n'
+      + 'Template: v1';
+    var url = 'mailto:feedback@nova-guide.com?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    window.location.href = url;
+    return false;
+  }
+</script>
 </body>
 </html>
