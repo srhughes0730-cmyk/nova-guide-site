@@ -48,6 +48,7 @@
   .news p{color:#d7ddf3;font-size:.97rem}
   .news .out{display:inline-block;margin-top:10px;font-weight:600;text-decoration:none}
   .news .out::after{content:" ↗"}
+  .news .out.internal::after{content:" →"}
   .boiler{display:grid;gap:14px}
   .boiler h3{font-size:.8rem;color:var(--violet);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
   .boiler p{color:#d7ddf3;font-size:.97rem}
@@ -97,6 +98,12 @@
     <h2>In the news</h2>
     <div class="news">
       <!-- Newest first. One <article> per item: date · outlet, the outlet's own headline, one or two sentences in our words, link out. -->
+      <article class="card">
+        <div class="meta"><time datetime="2026-12-09">December 9, 2026</time> · Nova Guide press release</div>
+        <h3>16-Year-Old Massachusetts Entrepreneur Launches Nova Guide, an AI-Powered Study App Designed to Help Students Succeed</h3>
+        <p>Isla Hughes, a junior at Ipswich High School, shares the story behind Nova Guide: first place in NFTE’s 2026 New England competition, presenting at NFTE’s Youth Entrepreneurship Showcase in New York City in November, and the app’s launch on the App Store.</p>
+        <a class="out internal" href="2026-12-09-nova-guide-launch/">Read the press release</a>
+      </article>
       <article class="card">
         <div class="meta"><time datetime="2026-06-30">June 30, 2026</time> · NFTE (Network for Teaching Entrepreneurship)</div>
         <h3>NFTE New England Showcase Advances One Student Entrepreneur to National Stage</h3>
@@ -190,8 +197,8 @@
     <h2>Media contact</h2>
     <div class="card contact">
       <p>For interviews, information, or other assets, email us and put “Press” in the subject line.</p>
-      <a class="btn" href="mailto:support@nova-guide.com?subject=Press">Email Nova Guide</a>
-      <p style="margin-top:14px;font-size:.9rem">support@nova-guide.com</p>
+      <a class="btn" href="mailto:press@nova-guide.com?subject=Press">Email Nova Guide</a>
+      <p style="margin-top:14px;font-size:.9rem">press@nova-guide.com</p>
     </div>
 
     <p class="disc">Nova Guide is an organizational and educational tool. It is not a medical, diagnostic, or therapeutic product, and it does not promise specific outcomes.</p>

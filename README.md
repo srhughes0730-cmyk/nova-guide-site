@@ -11,7 +11,7 @@ Static marketing + legal site for **nova-guide.com**, hosted free on GitHub Page
 | `privacy.html` | Privacy policy (**fill in placeholders first**) | `https://nova-guide.com/privacy` |
 | `support.html` | Support / contact page | `https://nova-guide.com/support` |
 | `schools/index.html` | For Schools — overview for school IT administrators (what the app reads, data handling, compliance FAQ) | `https://nova-guide.com/schools/` |
-| `press/index.html`, `press/kit/` | Press page: coverage ("In the news"), messaging-kit descriptions, fast facts, logo and screenshot downloads, video, media contact. Linked from the homepage NFTE line and every footer | `https://nova-guide.com/press/` |
+| `press/index.html`, `press/kit/`, `press/<date>-<slug>/` | Press page (with our own press releases, one folder each, e.g. `press/2026-12-09-nova-guide-launch/`): coverage ("In the news"), messaging-kit descriptions, fast facts, logo and screenshot downloads, video, media contact. Linked from the homepage NFTE line and every footer | `https://nova-guide.com/press/` |
 | `schools/approve.html` | Step-by-step Google Admin console approval guide | `https://nova-guide.com/schools/approve` |
 | `schools/schools.css` | Shared styles (incl. print rules) for both For Schools pages | — |
 | `media/nova-guide-overview-720p.mp4`, `media/nova-guide-overview-poster.jpg` | One-minute overview video on the homepage (`#demo`) and its poster frame. Self-hosted, click to play. Generated from the booth loop; see below | — |
